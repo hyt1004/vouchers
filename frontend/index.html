@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>报销单/付款单转凭证系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 顶部导航栏 -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="ri-file-paper-2-line"></i>
+                    <span>单据转凭证系统</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <i class="ri-user-3-line"></i>
+                    <span>财务系统</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主体内容区 -->
+        <main class="main-content">
+            <!-- 左侧功能导航 -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" data-tab="upload">
+                        <i class="ri-upload-cloud-line"></i>
+                        <span>文件上传</span>
+                    </a>
+                    <a href="#" class="nav-item" data-tab="files">
+                        <i class="ri-folder-2-line"></i>
+                        <span>文件管理</span>
+                    </a>
+                    <a href="#" class="nav-item" data-tab="vouchers">
+                        <i class="ri-book-2-line"></i>
+                        <span>凭证管理</span>
+                    </a>
+                    <a href="#" class="nav-item" data-tab="help">
+                        <i class="ri-question-line"></i>
+                        <span>使用帮助</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- 右侧内容区 -->
+            <div class="content-area">
+                <!-- 文件上传面板 -->
+                <section id="upload-panel" class="panel active">
+                    <div class="panel-header">
+                        <h2><i class="ri-upload-cloud-line"></i> 文件上传</h2>
+                    </div>
+                    <div class="panel-body">
+                        <!-- 上传区域 -->
+                        <div class="upload-zone" id="upload-zone">
+                            <div class="upload-icon">
+                                <i class="ri-cloud-upload-line"></i>
+                            </div>
+                            <p class="upload-text">拖拽PDF文件到此处，或点击选择文件</p>
+                            <p class="upload-hint">支持 PDF 格式，单个文件最大 10MB</p>
+                            <input type="file" id="file-input" accept=".pdf" multiple hidden>
+                            <button class="btn btn-primary" id="select-file-btn">
+                                <i class="ri-folder-open-line"></i> 选择文件
+                            </button>
+                        </div>
+
+                        <!-- 上传进度 -->
+                        <div class="upload-progress" id="upload-progress" style="display: none;">
+                            <div class="progress-info">
+                                <span class="progress-filename"></span>
+                                <span class="progress-percent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 已上传文件列表 -->
+                        <div class="uploaded-files" id="uploaded-files">
+                            <h3><i class="ri-file-list-line"></i> 本次已上传</h3>
+                            <div class="file-list" id="upload-file-list"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 文件管理面板 -->
+                <section id="files-panel" class="panel">
+                    <div class="panel-header">
+                        <h2><i class="ri-folder-2-line"></i> 文件管理</h2>
+                        <div class="panel-actions">
+                            <button class="btn btn-secondary" id="refresh-files-btn">
+                                <i class="ri-refresh-line"></i> 刷新
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="file-table-container">
+                            <table class="data-table" id="files-table">
+                                <thead>
+                                    <tr>
+                                        <th>文件名</th>
+                                        <th>大小</th>
+                                        <th>上传时间</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="files-table-body">
+                                    <tr class="empty-row">
+                                        <td colspan="4" class="empty-state">
+                                            <i class="ri-folder-open-line"></i>
+                                            <p>暂无上传文件</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 凭证管理面板 -->
+                <section id="vouchers-panel" class="panel">
+                    <div class="panel-header">
+                        <h2><i class="ri-book-2-line"></i> 凭证管理</h2>
+                        <div class="panel-actions">
+                            <button class="btn btn-secondary" id="refresh-vouchers-btn">
+                                <i class="ri-refresh-line"></i> 刷新
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="voucher-table-container">
+                            <table class="data-table" id="vouchers-table">
+                                <thead>
+                                    <tr>
+                                        <th>凭证编号</th>
+                                        <th>凭证日期</th>
+                                        <th>来源单据</th>
+                                        <th>借方合计</th>
+                                        <th>贷方合计</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vouchers-table-body">
+                                    <tr class="empty-row">
+                                        <td colspan="6" class="empty-state">
+                                            <i class="ri-book-2-line"></i>
+                                            <p>暂无凭证记录</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 帮助面板 -->
+                <section id="help-panel" class="panel">
+                    <div class="panel-header">
+                        <h2><i class="ri-question-line"></i> 使用帮助</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="help-content">
+                            <div class="help-section">
+                                <h3><i class="ri-file-upload-line"></i> 文件上传</h3>
+                                <ol>
+                                    <li>点击"选择文件"按钮或拖拽PDF文件到上传区域</li>
+                                    <li>支持单文件上传和批量上传</li>
+                                    <li>文件格式必须为 PDF，大小不超过 10MB</li>
+                                </ol>
+                            </div>
+                            <div class="help-section">
+                                <h3><i class="ri-search-line"></i> 文件解析</h3>
+                                <ol>
+                                    <li>上传文件成功后，系统自动解析PDF内容</li>
+                                    <li>解析完成后显示单据类型和提取的信息</li>
+                                    <li>可对提取的信息进行人工核对和修正</li>
+                                </ol>
+                            </div>
+                            <div class="help-section">
+                                <h3><i class="ri-checkbox-line"></i> 数据校验</h3>
+                                <ol>
+                                    <li>系统自动校验单据数据的完整性和一致性</li>
+                                    <li>校验结果分为错误（必须修正）和警告（建议确认）</li>
+                                    <li>修正错误后可重新提交校验</li>
+                                </ol>
+                            </div>
+                            <div class="help-section">
+                                <h3><i class="ri-book-2-line"></i> 凭证生成</h3>
+                                <ol>
+                                    <li>校验通过后，点击"生成凭证"按钮</li>
+                                    <li>系统自动生成记账凭证</li>
+                                    <li>可查看凭证详情或导出PDF文件</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- 模态框：文件详情/编辑 -->
+        <div class="modal" id="document-modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-container modal-large">
+                <div class="modal-header">
+                    <h3><i class="ri-file-info-line"></i> 单据详情</h3>
+                    <button class="modal-close" id="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="document-info" id="document-info"></div>
+                    <div class="validation-result" id="validation-result"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="validate-btn">
+                        <i class="ri-checkbox-line"></i> 校验数据
+                    </button>
+                    <button class="btn btn-primary" id="generate-btn">
+                        <i class="ri-book-2-line"></i> 生成凭证
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模态框：凭证详情 -->
+        <div class="modal" id="voucher-modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-container modal-large">
+                <div class="modal-header">
+                    <h3><i class="ri-book-2-line"></i> 凭证详情</h3>
+                    <button class="modal-close" id="voucher-modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="voucher-info" id="voucher-info"></div>
+                    <div class="voucher-entries" id="voucher-entries"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="export-voucher-btn">
+                        <i class="ri-download-line"></i> 导出PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 提示消息 -->
+        <div class="toast-container" id="toast-container"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

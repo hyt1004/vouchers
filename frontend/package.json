@@ -1,0 +1,15 @@
+{
+  "name": "voucher-frontend",
+  "version": "1.0.0",
+  "description": "报销单/付款单转凭证系统前端",
+  "scripts": {
+    "serve": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
